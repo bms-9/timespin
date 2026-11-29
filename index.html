@@ -196,6 +196,10 @@ body.brink #flash.go #fface img.g{animation-name:glb}
 
 .brinkfaces{display:block;width:100%;max-width:440px;margin:0 auto 6px;image-rendering:pixelated;animation:brinkf 1.1s ease-in-out infinite}
 @keyframes brinkf{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+
+.blackhint{position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top) + 8px);width:calc(100% - 24px);max-width:500px;z-index:37;
+  background:rgba(20,16,43,.96);border:1px solid var(--gold);border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.35;color:#fff3c4;text-align:center;box-shadow:0 0 20px rgba(255,210,74,.35)}
+.blackhint b{display:block;letter-spacing:1.5px;margin-bottom:3px}
 </style>
 </head>
 <body>
@@ -858,7 +862,7 @@ function gameHTML(){
       +(G.paper?'<div style="height:8px"></div><button class="btn alt" onclick="endPaper()">End game</button>':'')+'</div>';
   }
   const showTl = !G.paper && G.phase!=="error";
-  return chipsHTML()+'<div class="scroll">'+(G.brink?'<div class="brinkbig">BRINK MODE</div><img class="brinkfaces" src="'+BRINK_FACES+'" alt="">':'')+(G.phase==="listen"?chaosBannerHTML()+drunkBannerHTML()+sabBannerHTML()+bannerHTML():'')+top+(showTl?timelineHTML():'')+'</div>'+bar+sabModalHTML();
+  return chipsHTML()+'<div class="scroll">'+(G.brink?'<div class="brinkbig">BRINK MODE</div><img class="brinkfaces" src="'+BRINK_FACES+'" alt="">':'')+(G.phase==="listen"?chaosBannerHTML()+drunkBannerHTML()+sabBannerHTML()+bannerHTML():'')+top+(showTl?timelineHTML():'')+'</div>'+bar+sabModalHTML()+((G.phase==="listen" && chaosOn("black") && !G.spinning)?'<div class="blackhint"><b>&#127761; BLACKOUT &middot; '+esc(G.players[G.cur].name)+'</b>Lights are out. Tap the disc in the middle to play the song, then drag your finger around like a flashlight to find your spot. Hit Lock it in at the bottom when ready.'+(G.players[G.cur].chaosBy?' Courtesy of '+esc(G.players[G.cur].chaosBy)+'.':'')+'</div>':'');
 }
 
 function endHTML(){
